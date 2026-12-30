@@ -5,7 +5,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win nsis"
+    "build:win": "electron-builder --win nsis",
+    "build:win:signed": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/build-signed-windows.ps1"
   },
   "devDependencies": {
     "electron": "^45.8.3",

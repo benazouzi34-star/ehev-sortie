@@ -22,3 +22,28 @@ https://benazouzi34-star.github.io/ehev-sortie/
 npm install
 npm run build:win
 ```
+
+## توقيع ذاتي للتجربة على ويندوز
+
+التوقيع الذاتي لا يساوي شهادة تجارية ويعتبره الويندوز موثوقاً فقط بعد تثبيت الشهادة العامة يدوياً.
+
+1. شغّل PowerShell من مجلد المشروع:
+
+```powershell
+npm run build:win:signed
+```
+
+2. السكربت ينشئ شهادة توقيع Code Signing وملف `EHEV-Sortie-CodeSigning.pfx` ويوقّع مثبت NSIS تلقائياً.
+3. لتشغيل التطبيق من نفس الجهاز، افتح ملف `EHEV-Sortie-CodeSigning.cer` واختر تثبيته في `Trusted Root Certification Authorities`.
+4. لا تشارك `.pfx` ولا كلمة سرته ولا ترفعه إلى GitHub.
+
+لبناء موقع GitHub تلقائياً بتوقيع اختياري، أنشئ في المستودع **Settings > Secrets and variables > Actions** الأسرار:
+
+- `WIN_CSC_LINK`: محتوى ملف PFX مشفراً بصيغة Base64.
+- `WIN_CSC_KEY_PASSWORD`: كلمة سر PFX.
+
+على PowerShell، يمكن تحويل PFX إلى Base64 بهذا الأمر:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("EHEV-Sortie-CodeSigning.pfx"))
+```

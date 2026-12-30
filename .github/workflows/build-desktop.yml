@@ -22,7 +22,18 @@ jobs:
         with:
           node-version: 20
       - run: npm install
-      - run: npm run build:win
+      - name: Decode optional self-signed PFX
+        if: ${{ secrets.WIN_CSC_LINK != '' }}
+        shell: pwsh
+        run: |
+          [Convert]::FromBase64String("${{ secrets.WIN_CSC_LINK }}") |
+            Set-Content -Path certificate.pfx -AsByteStream
+      - name: Build Windows EXE
+        shell: pwsh
+        env:
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK != '' && 'certificate.pfx' || '' }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: npm run build:win
       - uses: actions/upload-artifact@v4
         with:
           name: EHEV-Windows-EXE

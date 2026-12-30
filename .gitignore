@@ -1,3 +1,6 @@
 node_modules/
 dist/
 android/
+*.pfx
+*.p12
+*.cer
