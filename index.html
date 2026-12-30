@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#15803d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>EHEV — تراخيص الخروج السهلة</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      background: var(--background, #f4f6f4);
+      color: var(--foreground, #111827);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      padding-bottom: 86px;
+    }
+
+    @media (min-width: 900px) {
+      body { padding-bottom: 28px; }
+    }
+
+    /* ========= APP HEADER ========= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--card, #ffffff);
+      border-bottom: 1px solid var(--border, #e2e8e4);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary, #15803d);
+      color: var(--primary-foreground, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      margin: 1px 0 0 0;
+      font-size: 12px;
+      color: var(--muted-foreground, #4b5563);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Desktop navigation tabs */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: var(--background, #f1f5f2);
+      border: 1px solid var(--border, #e2e8e4);
+      padding: 4px;
+      border-radius: 11px;
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground, #4b5563);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-btn:hover { color: var(--foreground, #111827); }
+
+    .nav-btn.active {
+      background: var(--card, #ffffff);
+      color: var(--primary, #15803d);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Mobile bottom nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--card, #ffffff);
+      border-top: 1px solid var(--border, #e2e8e4);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)) 6px;
+      gap: 4px;
+    }
+
+    @media (min-width: 900px) {
+      .bottom-nav { display: none; }
+    }
+
+    .bnav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground, #4b5563);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .bnav-btn .ico { font-size: 17px; line-height: 1.1; }
+    .bnav-btn.active {
+      background: var(--secondary, #e9f5ee);
+      color: var(--primary, #15803d);
+      font-weight: 800;
+    }
+
+    /* ========= BUTTONS & INPUTS ========= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border, #d1d5db);
+      background: var(--card, #ffffff);
+      color: var(--foreground, #111827);
+      white-space: nowrap;
+      transition: opacity 0.15s, background 0.15s, transform 0.08s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { background: var(--secondary, #f3f4f6); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary, #15803d);
+      color: var(--primary-foreground, #ffffff);
+      border-color: var(--primary, #15803d);
+    }
+
+    .btn-primary:hover { background: var(--primary, #15803d); opacity: 0.92; }
+
+    .btn-danger {
+      color: var(--error, #dc2626);
+      border-color: var(--border, #fecaca);
+    }
+
+    .btn-sm { padding: 6px 10px; border-radius: 8px; font-size: 12px; }
+    .btn-lg { padding: 12px 18px; border-radius: 12px; font-size: 14px; }
+
+    .btn-icon {
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground, #6b7280);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .btn-icon:hover { background: var(--secondary, #f3f4f6); color: var(--foreground, #111827); }
+    .btn-icon.del:hover { color: var(--error, #dc2626); }
+
+    .input, .select {
+      width: 100%;
+      min-width: 0;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #d1d5db);
+      background: var(--background, #f9fafb);
+      color: var(--foreground, #111827);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .input:focus, .select:focus {
+      outline: 2px solid var(--primary, #15803d);
+      outline-offset: -1px;
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* ========= LAYOUT & CARDS ========= */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+
+    .card {
+      background: var(--card, #ffffff);
+      border: 1px solid var(--border, #e2e8e4);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .muted { color: var(--muted-foreground, #4b5563); font-size: 12px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--secondary, #eef2ef);
+      color: var(--foreground, #111827);
+    }
+
+    .pill-accent {
+      background: var(--primary, #15803d);
+      color: var(--primary-foreground, #ffffff);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-1-sm-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .grid-1-sm-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+    .field > span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground, #4b5563);
+    }
+
+    /* Quick chips */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border, #d1d5db);
+      background: var(--background, #f9fafb);
+      color: var(--foreground, #111827);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip:hover { background: var(--secondary, #e9f5ee); }
+    .chip.active {
+      background: var(--primary, #15803d);
+      color: var(--primary-foreground, #ffffff);
+      border-color: var(--primary, #15803d);
+    }
+
+    /* Summary action bar (sticky feel on Today tab) */
+    .action-bar {
+      background: var(--card, #ffffff);
+      border: 1px solid var(--border, #cbd5e1);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Group cards on Today screen */
+    .group-card {
+      background: var(--card, #ffffff);
+      border: 1px solid var(--border, #e2e8e4);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .group-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      background: var(--background, #f8faf8);
+      border-bottom: 1px solid var(--border, #e5e7eb);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .group-card-head.collapsed { border-bottom: none; }
+
+    .group-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .group-name-ltr {
+      direction: ltr;
+      text-align: left;
+      font-weight: 800;
+      font-size: 13px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .group-workers-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      padding: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .group-workers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .group-workers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .group-workers-grid.hidden { display: none; }
+
+    .worker-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border, #e2e8e4);
+      background: var(--background, #f9fafb);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.12s, background 0.12s;
+      min-width: 0;
+    }
+
+    .worker-tile.selected {
+      border-color: var(--primary, #15803d);
+      background: var(--card, #ffffff);
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border, #9ca3af);
+      background: var(--card, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .worker-tile.selected .check-circle {
+      background: var(--primary, #15803d);
+      border-color: var(--primary, #15803d);
+    }
+
+    .worker-tile-info {
+      min-width: 0;
+      flex: 1;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .worker-tile-name {
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .worker-tile-role {
+      font-size: 12px;
+      color: var(--muted-foreground, #6b7280);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Management tab rows */
+    .manage-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #e5e7eb);
+      background: var(--background, #f9fafb);
+    }
+
+    .manage-row-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 140px;
+      flex: 1;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .switch-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary, #15803d);
+      cursor: pointer;
+    }
+
+    /* Preview scaling stage */
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preview-viewport {
+      width: 100%;
+      overflow-x: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0 18px 0;
+    }
+
+    .pages-scale-wrap {
+      transform-origin: top center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 18px;
+      border: 1.5px dashed var(--border, #cbd5e1);
+      border-radius: 14px;
+      background: var(--card, #ffffff);
+      color: var(--muted-foreground, #4b5563);
+    }
+
+    /* History list */
+    .hist-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border, #e5e7eb);
+      background: var(--background, #f9fafb);
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--foreground, #111827);
+      color: var(--background, #ffffff);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    @media (min-width: 900px) {
+      .toast { bottom: 24px; }
+    }
+    .toast.show { opacity: 1; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card, #ffffff);
+      color: var(--foreground, #111827);
+      border: 1px solid var(--border, #e5e7eb);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ============================================
+       EXACT A4 OFFICIAL PRINT LAYOUT (WHITE PAPER)
+       Matches uploaded EHEV template 1:1
+       ============================================ */
+    .a4-page {
+      width: 210mm;
+      height: 297mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #111111;
+      font-family: Arial, Helvetica, "Liberation Sans", sans-serif;
+      direction: ltr;
+      text-align: left;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.18);
+      border: 1px solid #d4d4d8;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .a4-list-page { padding: 17mm 19mm 15mm 19mm; }
+
+    .list-doc-header { text-align: center; margin-bottom: 3mm; }
+    .list-title-wrap { margin-bottom: 2.5mm; }
+    .list-title {
+      display: inline-block;
+      background: #c7c7c7;
+      color: #111111;
+      font-size: 13.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2.5px;
+      padding: 1.5px 8px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+    .list-subtitle-wrap { margin-top: 2px; }
+    .list-subtitle {
+      display: inline-block;
+      background: #c7c7c7;
+      color: #111111;
+      font-size: 11pt;
+      font-weight: 700;
+      padding: 1.5px 8px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+    .list-date-row {
+      text-align: right;
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111111;
+      margin: 2mm 0 3.5mm 0;
+    }
+
+    .list-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 10.2pt;
+      color: #111111;
+    }
+    .list-table th, .list-table td {
+      border: 1px solid #333333;
+      text-align: center;
+      vertical-align: middle;
+      padding: 3.8px 7px;
+      word-wrap: break-word;
+    }
+    .list-table th {
+      font-size: 10.8pt;
+      font-weight: 700;
+      padding: 9px 8px;
+      background: #ffffff;
+    }
+    .list-table td.worker-name {
+      font-size: 10pt;
+      font-weight: 400;
+      line-height: 1.25;
+      padding: 4.5px 8px;
+    }
+    .list-table td.cause-cell {
+      font-size: 10.2pt;
+      font-weight: 400;
+      line-height: 1.4;
+      padding: 6px 10px;
+      background: #ffffff;
+    }
+    .list-table.dense td.worker-name { padding: 3px 6px; font-size: 9.2pt; }
+    .list-table.dense td.cause-cell { font-size: 9.4pt; }
+
+    .list-signature-row {
+      margin-top: 4mm;
+      text-align: right;
+      padding-right: 4mm;
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .a4-slips-page {
+      padding: 13mm 17mm 12mm 17mm;
+      justify-content: flex-start;
+    }
+
+    .doc-company-header {
+      text-align: center;
+      margin-bottom: 10mm;
+      line-height: 1.38;
+    }
+    .doc-company-header .org-name {
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      color: #111111;
+    }
+    .doc-company-header .org-sigle {
+      font-size: 12.5pt;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #111111;
+      margin-top: 1px;
+    }
+
+    .slip-block {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 0;
+      justify-content: flex-start;
+    }
+    .slip-divider {
+      border-top: 1px dashed #9ca3af;
+      margin: 4mm 0 6mm 0;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .slip-divider.invisible-divider {
+      border-top-color: transparent;
+      margin: 5mm 0 6mm 0;
+    }
+    .slip-divider::after {
+      content: "✂";
+      position: absolute;
+      right: 0;
+      top: -9px;
+      font-size: 11px;
+      color: #6b7280;
+      background: #ffffff;
+      padding: 0 4px;
+    }
+    .slip-divider.invisible-divider::after { content: none; }
+
+    .slip-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5.5mm;
+    }
+    .slip-badge {
+      background: #bfbfbf;
+      color: #111111;
+      font-size: 10.5pt;
+      font-weight: 700;
+      padding: 2.5px 10px 2.5px 6px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+    .slip-date { font-size: 11.5pt; color: #111111; white-space: nowrap; }
+
+    .slip-title {
+      text-align: center;
+      font-size: 14.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      letter-spacing: 0.4px;
+      margin: 0 0 6.5mm 0;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .slip-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 6.2mm;
+      margin-bottom: 8mm;
+      font-size: 11.2pt;
+      color: #111111;
+    }
+    .field-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      width: 100%;
+    }
+    .field-group { display: flex; align-items: baseline; min-width: 0; }
+    .field-group.grow-1 { flex: 1 1 0; }
+    .field-group.grow-half { flex: 0 0 48%; }
+    .field-group.grow-rest { flex: 1 1 0; }
+    .field-label { font-weight: 700; white-space: nowrap; margin-right: 4px; color: #111111; }
+    .dotted-slot {
+      flex: 1 1 auto;
+      min-width: 22px;
+      position: relative;
+      display: flex;
+      align-items: baseline;
+      border-bottom: 1.4px dotted #111111;
+      padding-bottom: 1px;
+      line-height: 1.15;
+      min-height: 17px;
+    }
+    .dotted-slot.centered { justify-content: center; }
+    .dotted-slot .val {
+      background: #ffffff;
+      padding: 0 4px;
+      position: relative;
+      top: 2px;
+      font-weight: 400;
+      font-size: 11pt;
+      color: #111111;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    .dotted-slot .val.indent { margin-left: 8px; }
+    .dotted-slot .val.empty-val { display: none; }
+
+    .slip-signatures {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0 2mm;
+      margin-top: 2mm;
+      min-height: 36mm;
+    }
+    .sig-col {
+      font-size: 11.5pt;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: #111111;
+    }
+
+    /* ========= PRINT ========= */
+    @page { size: A4 portrait; margin: 0; }
+
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      .no-print { display: none !important; }
+      .container { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+      #tabPreview { display: block !important; }
+      #tabToday, #tabManage, #tabHistory { display: none !important; }
+      .preview-viewport { overflow: visible !important; padding: 0 !important; margin: 0 !important; display: block !important; min-height: 0 !important; }
+      .pages-scale-wrap {
+        transform: none !important;
+        width: 210mm !important;
+        height: auto !important;
+        display: block !important;
+        gap: 0 !important;
+      }
+      .a4-page {
+        width: 210mm !important;
+        height: 296.5mm !important;
+        min-height: 296.5mm !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">EHEV</div>
+        <div class="brand-text">
+          <h1 class="brand-title">تراخيص الخروج اليومية</h1>
+          <p class="brand-sub">يعمل بدون إنترنت — اللائحة + القسيمات (2 في A4)</p>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="الأقسام">
+        <button type="button" class="nav-btn active" data-tab="today">📋 اليوم</button>
+        <button type="button" class="nav-btn" data-tab="preview">🖨️ معاينة وطباعة</button>
+        <button type="button" class="nav-btn" data-tab="manage">👥 العمال والمهام</button>
+        <button type="button" class="nav-btn" data-tab="history">🗂️ السجل والنسخ</button>
+      </nav>
+
+      <button type="button" id="btnHeaderPrint" class="btn btn-primary">
+        <span>🖨️</span>
+        <span>طباعة الكل</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= TAB 1: TODAY (ULTRA SIMPLE DAILY SCREEN) ================= -->
+    <section id="tabToday" class="tab-panel active">
+      <div class="stack">
+
+        <!-- Step 1: Date & Time -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">1️⃣ التاريخ وساعة الخروج</h2>
+            <div class="chips-row">
+              <button type="button" id="btnToday" class="chip">اليوم</button>
+              <button type="button" id="btnTomorrow" class="chip">غداً</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>التاريخ (LE)</span>
+              <input id="inpDate" type="date" class="input mono" />
+            </label>
+            <label class="field">
+              <span>ساعة الخروج</span>
+              <input id="inpTime" type="text" dir="ltr" class="input mono" placeholder="12h00" />
+            </label>
+          </div>
+
+          <div class="chips-row" style="margin-top: 10px;">
+            <span class="muted">ساعات سريعة:</span>
+            <button type="button" class="chip time-chip" data-time="11h00">11h00</button>
+            <button type="button" class="chip time-chip" data-time="11h30">11h30</button>
+            <button type="button" class="chip time-chip" data-time="12h00">12h00</button>
+            <button type="button" class="chip time-chip" data-time="12h30">12h30</button>
+            <button type="button" class="chip time-chip" data-time="15h30">15h30</button>
+            <button type="button" class="chip time-chip" data-time="16h00">16h00</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Action Summary Bar -->
+        <div class="action-bar">
+          <div>
+            <div style="font-weight: 800; font-size: 14px;">
+              <span id="todaySelectedCount">20</span> / <span id="todayTotalCount">20</span> عامل محدد
+            </div>
+            <div class="muted" id="todayPagesInfo">11 صفحة A4 (1 لائحة + 10 قسيمات)</div>
+          </div>
+          <div class="chips-row">
+            <button type="button" id="btnSelectAll" class="btn btn-sm">تحديد الكل</button>
+            <button type="button" id="btnSelectNone" class="btn btn-sm">إلغاء الكل</button>
+            <button type="button" id="btnGoPreview" class="btn btn-primary btn-sm">معاينة الورق ←</button>
+          </div>
+        </div>
+
+        <!-- Search Filter -->
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input id="todaySearch" type="search" class="input" placeholder="🔍 بحث سريع على عامل بالاسم أو اللقب..." style="background: var(--card, #ffffff);" />
+        </div>
+
+        <!-- Step 3: Workers grouped by Task (1-tap toggle!) -->
+        <div id="todayGroupsContainer" class="stack"></div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: PREVIEW & PRINT ================= -->
+    <section id="tabPreview" class="tab-panel">
+      <div class="stack">
+        <div class="card no-print">
+          <div class="preview-toolbar">
+            <div class="chips-row">
+              <button type="button" class="chip view-chip" data-view="both">الكل (اللائحة + القسيمات)</button>
+              <button type="button" class="chip view-chip" data-view="list">اللائحة فقط (1 صفحة)</button>
+              <button type="button" class="chip view-chip" data-view="slips">القسيمات فقط</button>
+            </div>
+
+            <div class="chips-row">
+              <button type="button" id="btnZoomOut" class="btn btn-sm" title="تصغير">−</button>
+              <span id="zoomReadout" class="muted mono" style="min-width: 40px; text-align:center;">100%</span>
+              <button type="button" id="btnZoomIn" class="btn btn-sm" title="تكبير">+</button>
+              <button type="button" id="btnZoomFit" class="btn btn-sm">ملاءمة</button>
+              <button type="button" id="btnPrintCurrent" class="btn btn-primary btn-sm">🖨️ طباعة المعروض</button>
+            </div>
+          </div>
+          <div class="muted" id="previewSummary" style="margin-top:8px;"></div>
+        </div>
+
+        <div id="previewViewport" class="preview-viewport">
+          <div id="pagesScaleWrap" class="pages-scale-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: MANAGE WORKERS, TASKS & SETTINGS ================= -->
+    <section id="tabManage" class="tab-panel">
+      <div class="stack">
+
+        <!-- Add Worker -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">➕ إضافة عامل جديد</h2>
+          </div>
+          <form id="addWorkerForm" class="stack" style="gap: 10px;">
+            <div class="grid-1-sm-2">
+              <label class="field">
+                <span>اللقب (NOM)</span>
+                <input id="newNom" type="text" dir="ltr" class="input" placeholder="مثال: BENALI" required />
+              </label>
+              <label class="field">
+                <span>الاسم (Prénom)</span>
+                <input id="newPrenom" type="text" dir="ltr" class="input" placeholder="مثال: Karim" required />
+              </label>
+            </div>
+            <div class="grid-1-sm-2">
+              <label class="field">
+                <span>الوظيفة (اختياري)</span>
+                <input id="newFonction" type="text" dir="ltr" class="input" placeholder="agent technique" />
+              </label>
+              <label class="field">
+                <span>المهمة (Cause)</span>
+                <select id="newGroupSelect" dir="ltr" class="select"></select>
+              </label>
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary">+ إضافة العامل للقائمة</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tasks Management -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">🛠️ إدارة المهام (Cause)</h2>
+            <span class="pill" id="manageGroupsCount">4 مهام</span>
+          </div>
+          <div id="manageGroupsList" class="stack" style="gap: 8px; margin-bottom: 10px;"></div>
+          <form id="addGroupForm" style="display:flex; gap:8px;">
+            <input id="newGroupLabel" type="text" dir="ltr" class="input" placeholder="أضف مهمة جديدة (مثال: Arrosage)" required style="flex:1;" />
+            <button type="submit" class="btn">+ إضافة</button>
+          </form>
+        </div>
+
+        <!-- Workers Management -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">👥 قائمة العمال الكاملة</h2>
+            <span class="pill" id="manageWorkersCount">20 عامل</span>
+          </div>
+          <div class="grid-1-sm-2" style="margin-bottom: 10px;">
+            <input id="manageSearch" type="search" class="input" placeholder="بحث بالاسم أو اللقب أو الوظيفة..." />
+            <select id="manageFilterGroup" dir="ltr" class="select"></select>
+          </div>
+          <div id="manageWorkersList" class="stack" style="gap: 8px;"></div>
+        </div>
+
+        <!-- Document Settings -->
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">⚙️ إعدادات الوثيقة والطباعة</h2>
+          </div>
+          <div class="grid-1-sm-2">
+            <label class="field">
+              <span>القسم (Département)</span>
+              <input id="inpDept" type="text" dir="ltr" class="input" />
+            </label>
+            <label class="field">
+              <span>البادج الرمادي في القسيمة</span>
+              <input id="inpBadge" type="text" dir="ltr" class="input" />
+            </label>
+            <label class="field">
+              <span>اسم المؤسسة</span>
+              <input id="inpCompany" type="text" dir="ltr" class="input" />
+            </label>
+            <label class="field">
+              <span>الاختصار</span>
+              <input id="inpSigle" type="text" dir="ltr" class="input" />
+            </label>
+            <label class="field">
+              <span>عنوان اللائحة</span>
+              <input id="inpListTitle" type="text" dir="ltr" class="input" />
+            </label>
+            <label class="field">
+              <span>العنوان الفرعي للائحة</span>
+              <input id="inpListSubtitle" type="text" dir="ltr" class="input" />
+            </label>
+            <label class="field">
+              <span>بادئة السبب في اللائحة</span>
+              <input id="inpCausePrefix" type="text" dir="ltr" class="input" />
+            </label>
+          </div>
+
+          <div class="stack" style="gap: 9px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border, #e5e7eb);">
+            <label class="switch-row">
+              <input id="chkHeaderAll" type="checkbox" />
+              <span>تكرار اسم المؤسسة في كل قسيمة (الافتراضي: أعلى الورقة فقط)</span>
+            </label>
+            <label class="switch-row">
+              <input id="chkCutLine" type="checkbox" />
+              <span>إظهار خط القص المتقطع (✂) بين القسيمتين</span>
+            </label>
+            <label class="switch-row">
+              <input id="chkPadBlank" type="checkbox" />
+              <span>ترك مكان فارغ أسفل آخر ورقة إذا كان عدد العمال فردياً</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: HISTORY & BACKUP ================= -->
+    <section id="tabHistory" class="tab-panel">
+      <div class="stack">
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">💾 حفظ نسخة احتياطية / تشغيل بلا أنترنت</h2>
+          </div>
+          <p class="muted" style="margin: 0 0 12px 0;">
+            تقدر تهبط نسخة كاملة من التطبيق فيها العمال والمهام والسجل تاوعك وتخدم بيها مباشرة في أي حاسوب أو هاتف بلا أنترنت.
+          </p>
+          <div class="chips-row">
+            <button type="button" id="btnDownloadHtml" class="btn btn-primary">📥 حفظ التطبيق مع بياناتي (.html)</button>
+            <button type="button" id="btnExportCsv" class="btn">📊 تصدير اختيار اليوم لـ Excel (CSV)</button>
+            <button type="button" id="btnResetDefault" class="btn btn-danger">استرجاع القائمة الأصلية (20)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">🗂️ سجل الأيام المحفوظة (<span id="histCount">0</span>)</h2>
+            <button type="button" id="btnSaveSnapshot" class="btn btn-primary btn-sm">+ حفظ قائمة اليوم في السجل</button>
+          </div>
+          <p class="muted" style="margin: 0 0 10px 0;">
+            كل مرة تضغط «طباعة الكل» أو «حفظ قائمة اليوم» تتحفظ نسخة هنا باش تعاود تفتحها في أي وقت.
+          </p>
+          <div id="historyList" class="stack" style="gap: 8px;"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="bottom-nav no-print" aria-label="التنقل السريع">
+    <button type="button" class="bnav-btn active" data-tab="today">
+      <span class="ico">📋</span>
+      <span>اليوم</span>
+    </button>
+    <button type="button" class="bnav-btn" data-tab="preview">
+      <span class="ico">🖨️</span>
+      <span>الطباعة</span>
+    </button>
+    <button type="button" class="bnav-btn" data-tab="manage">
+      <span class="ico">👥</span>
+      <span>العمال</span>
+    </button>
+    <button type="button" class="bnav-btn" data-tab="history">
+      <span class="ico">🗂️</span>
+      <span>السجل</span>
+    </button>
+  </nav>
+
+  <!-- Edit Worker Modal -->
+  <div id="editModal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="card-head">
+        <h3 class="card-title">✏️ تعديل بيانات العامل</h3>
+        <button type="button" id="btnCloseEdit" class="btn-icon">✕</button>
+      </div>
+      <form id="editWorkerForm" class="stack" style="gap: 10px;">
+        <div class="grid-2">
+          <label class="field">
+            <span>اللقب (NOM)</span>
+            <input id="editNom" type="text" dir="ltr" class="input" required />
+          </label>
+          <label class="field">
+            <span>الاسم (Prénom)</span>
+            <input id="editPrenom" type="text" dir="ltr" class="input" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>الوظيفة (Fonction)</span>
+          <input id="editFonction" type="text" dir="ltr" class="input" />
+        </label>
+        <label class="field">
+          <span>المهمة (Cause)</span>
+          <select id="editGroup" dir="ltr" class="select"></select>
+        </label>
+        <div class="chips-row" style="justify-content: flex-end; margin-top: 6px;">
+          <button type="button" id="btnCancelEdit" class="btn">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ التعديل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Modal (replaces browser confirm()) -->
+  <div id="confirmModal" class="modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 class="card-title" id="confirmTitle" style="margin-bottom: 8px;">تأكيد</h3>
+      <p class="muted" id="confirmMsg" style="margin: 0 0 16px 0; font-size: 13px;"></p>
+      <div class="chips-row" style="justify-content: flex-end;">
+        <button type="button" id="btnConfirmCancel" class="btn">إلغاء</button>
+        <button type="button" id="btnConfirmOk" class="btn btn-primary">نعم، متابعة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast no-print"></div>
+
+  <script id="appScript">
+    (function () {
+      const STORAGE_KEY = "ehev_easy_app_v3";
+      const LEGACY_KEY = "ehev_autorisation_sortie_v2";
+
+      const DEFAULT_GROUPS = [
+        { id: "g_sachets", label: "Remplissage des sachets" },
+        { id: "g_terre", label: "Remplissage de la terre végétale" },
+        { id: "g_vegetaux", label: "Déplacement de végétaux" },
+        { id: "g_remorque", label: "Chargement d'un semi-remorque" }
+      ];
+
+      const DEFAULT_WORKERS = [
+        { id: "w1", nom: "SI MOHAMED", prenom: "Fethi", fonction: "pépiniériste qualifié", groupId: "g_sachets", checked: true },
+        { id: "w2", nom: "LANTRI", prenom: "Ahmed", fonction: "agent technique", groupId: "g_sachets", checked: true },
+        { id: "w3", nom: "ABDOU", prenom: "Zoubir", fonction: "", groupId: "g_sachets", checked: true },
+        { id: "w4", nom: "SI BACHIR", prenom: "HANACHI", fonction: "", groupId: "g_sachets", checked: true },
+        { id: "w5", nom: "SI BACHIR", prenom: "Dendani", fonction: "", groupId: "g_sachets", checked: true },
+
+        { id: "w6", nom: "RAMTANI", prenom: "Yacine", fonction: "", groupId: "g_terre", checked: true },
+        { id: "w7", nom: "M'RABET", prenom: "Sofiane", fonction: "", groupId: "g_terre", checked: true },
+
+        { id: "w8", nom: "DAOUDI", prenom: "M'barka", fonction: "", groupId: "g_vegetaux", checked: true },
+        { id: "w9", nom: "SEDDIR", prenom: "Douadi", fonction: "", groupId: "g_vegetaux", checked: true },
+        { id: "w10", nom: "ZOUBIRI", prenom: "SALAH", fonction: "", groupId: "g_vegetaux", checked: true },
+        { id: "w11", nom: "HAMIDET", prenom: "FAROUK", fonction: "", groupId: "g_vegetaux", checked: true },
+        { id: "w12", nom: "BAHIRI", prenom: "Abdelkader", fonction: "", groupId: "g_vegetaux", checked: true },
+        { id: "w13", nom: "AOUDJENNIF", prenom: "DJAMEL", fonction: "", groupId: "g_vegetaux", checked: true },
+        { id: "w14", nom: "MOUHEMED SGHIR", prenom: "KAMEL", fonction: "", groupId: "g_vegetaux", checked: true },
+        { id: "w15", nom: "BELYACINE", prenom: "AZZEDINE", fonction: "", groupId: "g_vegetaux", checked: true },
+        { id: "w16", nom: "GUESSAB", prenom: "DAOUADI", fonction: "", groupId: "g_vegetaux", checked: true },
+        { id: "w17", nom: "ALIOUI", prenom: "EL HADJ", fonction: "", groupId: "g_vegetaux", checked: true },
+
+        { id: "w18", nom: "RABHI", prenom: "AMINE", fonction: "", groupId: "g_remorque", checked: true },
+        { id: "w19", nom: "OUALID", prenom: "ABDELGHAFOUR", fonction: "", groupId: "g_remorque", checked: true },
+        { id: "w20", nom: "ATHMANIA", prenom: "Ali", fonction: "", groupId: "g_remorque", checked: true }
+      ];
+
+      function formatTodayISO(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function isoToFrenchDate(iso) {
+        if (!iso || !iso.includes("-")) return "";
+        const [y, m, d] = iso.split("-");
+        return `${d}/${m}/${y}`;
+      }
+
+      function uid(prefix) {
+        return prefix + "_" + Math.random().toString(36).slice(2, 9);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getDefaultState() {
+        return {
+          company: "ENTREPRISE HORTICOLE ET ESPACES VERT",
+          sigle: "EHEV",
+          badge: "1-RAISON DE TRAVAIL",
+          dept: "Production",
+          listTitle: "LA LISTE DES AUTORISATIONS DE SORTIE",
+          listSubtitle: "TRAVAUX DE TACHE",
+          causePrefix: "(Travail pénible)",
+          time: "12h00",
+          date: formatTodayISO(0),
+          headerAll: false,
+          cutLine: false,
+          padBlank: true,
+          view: "both",
+          groups: DEFAULT_GROUPS.map((g) => ({ ...g })),
+          workers: DEFAULT_WORKERS.map((w) => ({ ...w })),
+          history: []
+        };
+      }
+
+      function loadState() {
+        // 1. Check embedded data (for downloaded offline HTML)
+        try {
+          const embeddedEl = document.getElementById("embeddedStateData");
+          if (embeddedEl && embeddedEl.textContent.trim()) {
+            const embedded = JSON.parse(embeddedEl.textContent);
+            if (!localStorage.getItem(STORAGE_KEY) && embedded && Array.isArray(embedded.workers)) {
+              return { ...getDefaultState(), ...embedded, date: formatTodayISO(0) };
+            }
+          }
+        } catch (e) {}
+
+        // 2. Current version storage
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && Array.isArray(p.workers) && Array.isArray(p.groups)) {
+              return { ...getDefaultState(), ...p, history: Array.isArray(p.history) ? p.history : [] };
+            }
+          }
+        } catch (e) {}
+
+        // 3. Migrate automatically from user's old HTML storage key
+        try {
+          const old = localStorage.getItem(LEGACY_KEY);
+          if (old) {
+            const p = JSON.parse(old);
+            if (p && Array.isArray(p.workers) && Array.isArray(p.groups)) {
+              return { ...getDefaultState(), ...p, history: [] };
+            }
+          }
+        } catch (e) {}
+
+        return getDefaultState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let activeTab = "today";
+      let todayQuery = "";
+      let manageQuery = "";
+      let manageGroupFilter = "ALL";
+      let collapsedGroups = {};
+      let manualZoom = null; // null = auto fit width
+      let editingWorkerId = null;
+      let confirmCallback = null;
+
+      const $ = (id) => document.getElementById(id);
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2100);
+      }
+
+      // Custom confirm modal
+      function askConfirm(title, msg, onYes) {
+        $("confirmTitle").textContent = title;
+        $("confirmMsg").textContent = msg;
+        confirmCallback = onYes;
+        $("confirmModal").classList.add("open");
+      }
+
+      $("btnConfirmCancel").addEventListener("click", () => {
+        confirmCallback = null;
+        $("confirmModal").classList.remove("open");
+      });
+
+      $("btnConfirmOk").addEventListener("click", () => {
+        const fn = confirmCallback;
+        confirmCallback = null;
+        $("confirmModal").classList.remove("open");
+        if (fn) fn();
+      });
+
+      // Tabs switching
+      function switchTab(tab) {
+        activeTab = tab;
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        const map = {
+          today: "tabToday",
+          preview: "tabPreview",
+          manage: "tabManage",
+          history: "tabHistory"
+        };
+        $(map[tab]).classList.add("active");
+
+        document.querySelectorAll(".nav-btn, .bnav-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === tab);
+        });
+
+        if (tab === "preview") {
+          renderPages();
+          requestAnimationFrame(applyPreviewScale);
+        }
+        window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      }
+
+      document.querySelectorAll(".nav-btn, .bnav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Helpers
+      function getGroupById(id) {
+        return state.groups.find((g) => g.id === id) || state.groups[0] || { id: "g_default", label: "Travaux" };
+      }
+
+      function getCauseForSlip(groupId) {
+        const g = getGroupById(groupId);
+        const cleanPrefix = state.causePrefix.replace(/^\(|\)$/g, "").trim().toLowerCase();
+        return `${cleanPrefix || "travail pénible"}   (${g.label})`;
+      }
+
+      function getGroupedSelectedWorkers() {
+        const grouped = [];
+        state.groups.forEach((g) => {
+          const members = state.workers.filter((w) => w.checked && w.groupId === g.id);
+          if (members.length > 0) grouped.push({ group: g, members });
+        });
+        return grouped;
+      }
+
+      function syncDateAndSettingsInputs() {
+        $("inpDate").value = state.date;
+        $("inpTime").value = state.time;
+        $("inpDept").value = state.dept;
+        $("inpBadge").value = state.badge;
+        $("inpCompany").value = state.company;
+        $("inpSigle").value = state.sigle;
+        $("inpListTitle").value = state.listTitle;
+        $("inpListSubtitle").value = state.listSubtitle;
+        $("inpCausePrefix").value = state.causePrefix;
+        $("chkHeaderAll").checked = !!state.headerAll;
+        $("chkCutLine").checked = !!state.cutLine;
+        $("chkPadBlank").checked = !!state.padBlank;
+
+        updateQuickChipsState();
+      }
+
+      function updateQuickChipsState() {
+        const today = formatTodayISO(0);
+        const tomorrow = formatTodayISO(1);
+        $("btnToday").classList.toggle("active", state.date === today);
+        $("btnTomorrow").classList.toggle("active", state.date === tomorrow);
+        document.querySelectorAll(".time-chip").forEach((c) => {
+          c.classList.toggle("active", c.dataset.time === state.time.trim());
+        });
+      }
+
+      function updateCounters() {
+        const selected = state.workers.filter((w) => w.checked).length;
+        const total = state.workers.length;
+        const slipsPages = Math.ceil(selected / 2);
+        const totalPages = selected === 0 ? 0 : 1 + slipsPages;
+
+        $("todaySelectedCount").textContent = String(selected);
+        $("todayTotalCount").textContent = String(total);
+        $("todayPagesInfo").textContent = selected === 0
+          ? "لا يوجد عمال محددون حالياً"
+          : `${totalPages} صفحة A4 (1 لائحة + ${slipsPages} قسيمات)`;
+      }
+
+      // Render TODAY tab (simple grouped touch cards)
+      function renderTodayGroups() {
+        const container = $("todayGroupsContainer");
+        container.innerHTML = "";
+        const q = todayQuery.trim().toLowerCase();
+
+        state.groups.forEach((g) => {
+          const allInGroup = state.workers.filter((w) => w.groupId === g.id);
+          const visible = allInGroup.filter((w) => {
+            if (!q) return true;
+            return `${w.nom} ${w.prenom} ${w.fonction || ""}`.toLowerCase().includes(q);
+          });
+
+          if (q && visible.length === 0) return;
+
+          const checkedInGroup = allInGroup.filter((w) => w.checked).length;
+          const allChecked = allInGroup.length > 0 && checkedInGroup === allInGroup.length;
+          const isCollapsed = !q && !!collapsedGroups[g.id];
+
+          const card = document.createElement("div");
+          card.className = "group-card";
+
+          const head = document.createElement("div");
+          head.className = "group-card-head" + (isCollapsed ? " collapsed" : "");
+
+          const titleWrap = document.createElement("div");
+          titleWrap.className = "group-title-wrap";
+          titleWrap.innerHTML = `
+            <span style="font-size:12px; color:var(--muted-foreground,#6b7280);">${isCollapsed ? "◀" : "▼"}</span>
+            <span class="group-name-ltr">${escapeHtml(g.label)}</span>
+            <span class="pill ${checkedInGroup > 0 ? "pill-accent" : ""}">${checkedInGroup}/${allInGroup.length}</span>
+          `;
+
+          const toggleBtn = document.createElement("button");
+          toggleBtn.type = "button";
+          toggleBtn.className = "btn btn-sm";
+          toggleBtn.textContent = allChecked ? "إلغاء المجموعة" : "تحديد الكل";
+          toggleBtn.disabled = allInGroup.length === 0;
+          toggleBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const next = !allChecked;
+            allInGroup.forEach((w) => { w.checked = next; });
+            saveState();
+            renderTodayGroups();
+            updateCounters();
+          });
+
+          head.addEventListener("click", () => {
+            collapsedGroups[g.id] = !collapsedGroups[g.id];
+            renderTodayGroups();
+          });
+
+          head.appendChild(titleWrap);
+          head.appendChild(toggleBtn);
+          card.appendChild(head);
+
+          const grid = document.createElement("div");
+          grid.className = "group-workers-grid" + (isCollapsed ? " hidden" : "");
+
+          if (visible.length === 0) {
+            grid.innerHTML = `<div class="muted" style="padding:4px 2px;">لا يوجد عمال في هذه المهمة.</div>`;
+          } else {
+            visible.forEach((w) => {
+              const tile = document.createElement("div");
+              tile.className = "worker-tile" + (w.checked ? " selected" : "");
+              tile.setAttribute("role", "checkbox");
+              tile.setAttribute("aria-checked", w.checked ? "true" : "false");
+              tile.innerHTML = `
+                <div class="check-circle">${w.checked ? "✓" : ""}</div>
+                <div class="worker-tile-info">
+                  <div class="worker-tile-name">${escapeHtml(w.nom)} ${escapeHtml(w.prenom)}</div>
+                  <div class="worker-tile-role">${w.fonction ? escapeHtml(w.fonction) : "—"}</div>
+                </div>
+              `;
+              tile.addEventListener("click", () => {
+                w.checked = !w.checked;
+                saveState();
+                tile.classList.toggle("selected", w.checked);
+                tile.setAttribute("aria-checked", w.checked ? "true" : "false");
+                tile.querySelector(".check-circle").textContent = w.checked ? "✓" : "";
+                const newCount = allInGroup.filter((x) => x.checked).length;
+                const badge = titleWrap.querySelector(".pill");
+                badge.textContent = `${newCount}/${allInGroup.length}`;
+                badge.classList.toggle("pill-accent", newCount > 0);
+                toggleBtn.textContent = newCount === allInGroup.length ? "إلغاء المجموعة" : "تحديد الكل";
+                updateCounters();
+              });
+              grid.appendChild(tile);
+            });
+          }
+
+          card.appendChild(grid);
+          container.appendChild(card);
+        });
+
+        if (!container.children.length) {
+          container.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة للبحث.</div>`;
+        }
+        updateCounters();
+      }
+
+      // Render MANAGE tab
+      function renderGroupSelectors() {
+        const prevNew = $("newGroupSelect").value;
+        const prevFilter = manageGroupFilter;
+
+        $("newGroupSelect").innerHTML = state.groups.map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.label)}</option>`).join("");
+        $("editGroup").innerHTML = $("newGroupSelect").innerHTML;
+        $("manageFilterGroup").innerHTML = `<option value="ALL">كل المهام</option>` + $("newGroupSelect").innerHTML;
+
+        if (state.groups.some((g) => g.id === prevNew)) $("newGroupSelect").value = prevNew;
+        if (prevFilter === "ALL" || state.groups.some((g) => g.id === prevFilter)) {
+          $("manageFilterGroup").value = prevFilter;
+        } else {
+          manageGroupFilter = "ALL";
+          $("manageFilterGroup").value = "ALL";
+        }
+      }
+
+      function renderManageGroups() {
+        $("manageGroupsCount").textContent = `${state.groups.length} مهام`;
+        const box = $("manageGroupsList");
+        box.innerHTML = "";
+
+        state.groups.forEach((g) => {
+          const totalInGroup = state.workers.filter((w) => w.groupId === g.id).length;
+          const row = document.createElement("div");
+          row.className = "manage-row";
+
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.dir = "ltr";
+          inp.className = "input";
+          inp.style.flex = "1";
+          inp.style.minWidth = "180px";
+          inp.style.background = "var(--card, #ffffff)";
+          inp.value = g.label;
+          inp.addEventListener("input", () => {
+            g.label = inp.value;
+            saveState();
+            renderGroupSelectors();
+          });
+
+          const count = document.createElement("span");
+          count.className = "pill";
+          count.textContent = `${totalInGroup} عامل`;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-icon del";
+          delBtn.title = "حذف المهمة";
+          delBtn.textContent = "🗑️";
+          delBtn.disabled = state.groups.length <= 1;
+          delBtn.addEventListener("click", () => {
+            if (state.groups.length <= 1) return;
+            askConfirm("حذف المهمة", `هل تريد حذف "${g.label}"؟ سيتم نقل العمال لمهمة أخرى.`, () => {
+              const fallback = state.groups.find((x) => x.id !== g.id);
+              state.workers.forEach((w) => { if (w.groupId === g.id) w.groupId = fallback.id; });
+              state.groups = state.groups.filter((x) => x.id !== g.id);
+              saveState();
+              renderAll();
+              showToast("تم حذف المهمة");
+            });
+          });
+
+          row.appendChild(inp);
+          row.appendChild(count);
+          row.appendChild(delBtn);
+          box.appendChild(row);
+        });
+      }
+
+      function renderManageWorkers() {
+        $("manageWorkersCount").textContent = `${state.workers.length} عامل`;
+        const box = $("manageWorkersList");
+        box.innerHTML = "";
+        const q = manageQuery.trim().toLowerCase();
+
+        const filtered = state.workers.filter((w) => {
+          const matchG = manageGroupFilter === "ALL" || w.groupId === manageGroupFilter;
+          const matchQ = !q || `${w.nom} ${w.prenom} ${w.fonction || ""}`.toLowerCase().includes(q);
+          return matchG && matchQ;
+        });
+
+        if (!filtered.length) {
+          box.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة.</div>`;
+          return;
+        }
+
+        filtered.forEach((w) => {
+          const row = document.createElement("div");
+          row.className = "manage-row";
+
+          const main = document.createElement("div");
+          main.className = "manage-row-main";
+          main.innerHTML = `
+            <strong style="font-size:13px;">${escapeHtml(w.nom)} ${escapeHtml(w.prenom)}</strong>
+            <span class="muted">${w.fonction ? escapeHtml(w.fonction) : "بدون وظيفة"}</span>
+          `;
+
+          const sel = document.createElement("select");
+          sel.dir = "ltr";
+          sel.className = "select";
+          sel.style.width = "auto";
+          sel.style.maxWidth = "210px";
+          sel.style.background = "var(--card, #ffffff)";
+          state.groups.forEach((g) => {
+            const opt = document.createElement("option");
+            opt.value = g.id;
+            opt.textContent = g.label;
+            if (g.id === w.groupId) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener("change", () => {
+            w.groupId = sel.value;
+            saveState();
+            renderManageGroups();
+            renderTodayGroups();
+            showToast("تم نقل العامل للمهمة الجديدة");
+          });
+
+          const actions = document.createElement("div");
+          actions.style.display = "flex";
+          actions.style.gap = "2px";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn-icon";
+          editBtn.title = "تعديل";
+          editBtn.textContent = "✏️";
+          editBtn.addEventListener("click", () => openEditModal(w));
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-icon del";
+          delBtn.title = "حذف";
+          delBtn.textContent = "🗑️";
+          delBtn.addEventListener("click", () => {
+            askConfirm("حذف عامل", `هل تريد حذف ${w.nom} ${w.prenom} من القائمة؟`, () => {
+              state.workers = state.workers.filter((x) => x.id !== w.id);
+              saveState();
+              renderAll();
+              showToast("تم حذف العامل");
+            });
+          });
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+
+          row.appendChild(main);
+          row.appendChild(sel);
+          row.appendChild(actions);
+          box.appendChild(row);
+        });
+      }
+
+      // Edit Worker Modal
+      function openEditModal(w) {
+        editingWorkerId = w.id;
+        $("editNom").value = w.nom || "";
+        $("editPrenom").value = w.prenom || "";
+        $("editFonction").value = w.fonction || "";
+        $("editGroup").value = w.groupId;
+        $("editModal").classList.add("open");
+      }
+
+      function closeEditModal() {
+        editingWorkerId = null;
+        $("editModal").classList.remove("open");
+      }
+
+      $("btnCloseEdit").addEventListener("click", closeEditModal);
+      $("btnCancelEdit").addEventListener("click", closeEditModal);
+      $("editWorkerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const w = state.workers.find((x) => x.id === editingWorkerId);
+        if (!w) return;
+        w.nom = $("editNom").value.trim().toUpperCase();
+        w.prenom = $("editPrenom").value.trim();
+        w.fonction = $("editFonction").value.trim();
+        w.groupId = $("editGroup").value;
+        saveState();
+        closeEditModal();
+        renderAll();
+        showToast("تم تحديث بيانات العامل");
+      });
+
+      // Exact A4 Document Builders (1:1 with user's uploaded file)
+      function buildListPageHtml(grouped) {
+        const dateStr = isoToFrenchDate(state.date);
+        const totalRows = grouped.reduce((acc, item) => acc + item.members.length, 0);
+        const denseClass = totalRows > 23 ? "dense" : "";
+
+        let tbodyHtml = "";
+        grouped.forEach(({ group, members }) => {
+          const causeText = `${escapeHtml(state.causePrefix)}<br/>${escapeHtml(group.label)}`;
+          members.forEach((w, idx) => {
+            const fullName = `${w.nom || ""} ${w.prenom || ""}`.trim();
+            tbodyHtml += `<tr>`;
+            tbodyHtml += `<td class="worker-name">${escapeHtml(fullName)}</td>`;
+            if (idx === 0) {
+              tbodyHtml += `<td class="cause-cell" rowspan="${members.length}">${causeText}</td>`;
+            }
+            tbodyHtml += `</tr>`;
+          });
+        });
+
+        return `
+          <div class="a4-page a4-list-page">
+            <div class="list-doc-header">
+              <div class="list-title-wrap"><span class="list-title">${escapeHtml(state.listTitle)}</span></div>
+              <div class="list-subtitle-wrap"><span class="list-subtitle">${escapeHtml(state.listSubtitle)}</span></div>
+            </div>
+            <div class="list-date-row">LE : ${escapeHtml(dateStr)}</div>
+            <table class="list-table ${denseClass}">
+              <thead>
+                <tr>
+                  <th style="width:45%;">Nom &amp; Prénom</th>
+                  <th style="width:55%;">Cause</th>
+                </tr>
+              </thead>
+              <tbody>${tbodyHtml}</tbody>
+            </table>
+            <div class="list-signature-row">Visa du Chef de Département</div>
+          </div>
+        `;
+      }
+
+      function buildCompanyHeaderHtml() {
+        return `
+          <div class="doc-company-header">
+            <div class="org-name">${escapeHtml(state.company)}</div>
+            <div class="org-sigle">${escapeHtml(state.sigle)}</div>
+          </div>
+        `;
+      }
+
+      function buildSlipHtml(worker, showHeaderInsideSlip) {
+        const isBlank = !worker;
+        const nom = isBlank ? "" : (worker.nom || "");
+        const prenom = isBlank ? "" : (worker.prenom || "");
+        const fonction = isBlank ? "" : (worker.fonction || "");
+        const dept = state.dept;
+        const cause = isBlank ? "" : getCauseForSlip(worker.groupId);
+        const time = state.time;
+        const dateStr = isoToFrenchDate(state.date);
+        const valClass = (v, extra = "") => `val ${extra} ${!v ? "empty-val" : ""}`;
+
+        return `
+          <div class="slip-block">
+            ${showHeaderInsideSlip ? buildCompanyHeaderHtml() : ""}
+            <div class="slip-meta-row">
+              <div class="slip-badge">${escapeHtml(state.badge)}</div>
+              <div class="slip-date">LE :${escapeHtml(dateStr)}</div>
+            </div>
+            <div class="slip-title">AUTORISATION DE SORTIE</div>
+            <div class="slip-fields">
+              <div class="field-row">
+                <div class="field-group grow-half">
+                  <span class="field-label">Nom :</span>
+                  <div class="dotted-slot"><span class="${valClass(nom, "indent")}">${escapeHtml(nom)}</span></div>
+                </div>
+                <div class="field-group grow-rest">
+                  <span class="field-label">Prénom :</span>
+                  <div class="dotted-slot"><span class="${valClass(prenom, "indent")}">${escapeHtml(prenom)}</span></div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group grow-half">
+                  <span class="field-label">Fonction :</span>
+                  <div class="dotted-slot"><span class="${valClass(fonction, "indent")}">${escapeHtml(fonction)}</span></div>
+                </div>
+                <div class="field-group grow-rest">
+                  <span class="field-label">Département :</span>
+                  <div class="dotted-slot"><span class="${valClass(dept, "indent")}">${escapeHtml(dept)}</span></div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group grow-1">
+                  <span class="field-label">Cause :</span>
+                  <div class="dotted-slot"><span class="${valClass(cause, "indent")}">${escapeHtml(cause)}</span></div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group grow-1">
+                  <span class="field-label">Heure de sortie :</span>
+                  <div class="dotted-slot centered"><span class="${valClass(time)}">${escapeHtml(time)}</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="slip-signatures">
+              <div class="sig-col">Visa de l'intéressé</div>
+              <div class="sig-col">Visa du Chef de Département</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function buildSlipsPagesHtml(orderedWorkers) {
+        const list = [...orderedWorkers];
+        if (state.padBlank && list.length % 2 === 1) list.push(null);
+
+        const chunks = [];
+        for (let i = 0; i < list.length; i += 2) chunks.push(list.slice(i, i + 2));
+
+        return chunks.map((pair) => {
+          let inner = "";
+          if (!state.headerAll) inner += buildCompanyHeaderHtml();
+          inner += buildSlipHtml(pair[0], state.headerAll);
+          if (pair.length === 2) {
+            inner += `<div class="slip-divider ${state.cutLine ? "" : "invisible-divider"}"></div>`;
+            inner += buildSlipHtml(pair[1], state.headerAll);
+          } else {
+            inner += `<div class="slip-divider invisible-divider"></div><div class="slip-block" style="visibility:hidden;"></div>`;
+          }
+          return `<div class="a4-page a4-slips-page">${inner}</div>`;
+        }).join("");
+      }
+
+      function renderPages() {
+        document.querySelectorAll(".view-chip").forEach((c) => {
+          c.classList.toggle("active", c.dataset.view === state.view);
+        });
+
+        const grouped = getGroupedSelectedWorkers();
+        const orderedWorkers = grouped.flatMap((g) => g.members);
+        const wrap = $("pagesScaleWrap");
+
+        if (orderedWorkers.length === 0) {
+          wrap.innerHTML = `<div class="empty-state" style="width:100%; max-width:420px;">لا يوجد عمال محددون حالياً.<br/>ارجع لتبويب «اليوم» واختر العمال.</div>`;
+          $("previewSummary").textContent = "لا توجد صفحات للطباعة";
+          wrap.style.transform = "none";
+          wrap.style.height = "auto";
+          $("zoomReadout").textContent = "100%";
+          return;
+        }
+
+        const slipPagesCount = Math.ceil(orderedWorkers.length / 2);
+        let html = "";
+        if (state.view === "list") {
+          html = buildListPageHtml(grouped);
+          $("previewSummary").textContent = `القائمة فقط: ${orderedWorkers.length} عامل في 1 صفحة A4`;
+        } else if (state.view === "slips") {
+          html = buildSlipsPagesHtml(orderedWorkers);
+          $("previewSummary").textContent = `القسيمات فقط: ${orderedWorkers.length} قسيمة في ${slipPagesCount} صفحة A4`;
+        } else {
+          html = buildListPageHtml(grouped) + buildSlipsPagesHtml(orderedWorkers);
+          $("previewSummary").textContent = `الكل: 1 صفحة لائحة + ${slipPagesCount} صفحة قسيمات (${1 + slipPagesCount} صفحة A4)`;
+        }
+
+        wrap.innerHTML = html;
+        requestAnimationFrame(applyPreviewScale);
+      }
+
+      function applyPreviewScale() {
+        const vp = $("previewViewport");
+        const wrap = $("pagesScaleWrap");
+        if (!vp || !wrap || activeTab !== "preview") return;
+        const firstPage = wrap.querySelector(".a4-page");
+        if (!firstPage) return;
+
+        const pageW = 794; // 210mm in px
+        const availW = Math.max(260, vp.clientWidth - 16);
+        const fitScale = Math.min(1, availW / pageW);
+        const scale = manualZoom !== null ? manualZoom : fitScale;
+
+        wrap.style.width = `${pageW}px`;
+        wrap.style.transform = `scale(${scale})`;
+        wrap.style.marginBottom = "12px";
+
+        const pageCount = wrap.querySelectorAll(".a4-page").length;
+        const naturalH = pageCount * 1123 + Math.max(0, pageCount - 1) * 20;
+        vp.style.minHeight = `${Math.ceil(naturalH * scale) + 28}px`;
+        $("zoomReadout").textContent = `${Math.round(scale * 100)}%`;
+      }
+
+      window.addEventListener("resize", () => {
+        if (activeTab === "preview") applyPreviewScale();
+      });
+
+      // History snapshot functions
+      function saveSnapshot(silent) {
+        const selectedIds = state.workers.filter((w) => w.checked).map((w) => w.id);
+        if (selectedIds.length === 0) {
+          if (!silent) showToast("اختر عاملاً واحداً على الأقل قبل الحفظ");
+          return;
+        }
+        const snap = {
+          id: uid("h"),
+          savedAt: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+          date: state.date,
+          time: state.time,
+          count: selectedIds.length,
+          selectedIds,
+          groupsSnapshot: state.workers.filter((w) => w.checked).map((w) => ({ id: w.id, groupId: w.groupId }))
+        };
+        state.history = Array.isArray(state.history) ? state.history : [];
+        state.history.unshift(snap);
+        if (state.history.length > 60) state.history = state.history.slice(0, 60);
+        saveState();
+        renderHistory();
+        if (!silent) showToast("تم حفظ قائمة اليوم في السجل");
+      }
+
+      function renderHistory() {
+        const list = Array.isArray(state.history) ? state.history : [];
+        $("histCount").textContent = String(list.length);
+        const box = $("historyList");
+        if (!list.length) {
+          box.innerHTML = `<div class="empty-state">لا توجد قوائم محفوظة بعد.</div>`;
+          return;
+        }
+        box.innerHTML = list.map((item) => `
+          <div class="hist-item">
+            <div>
+              <div style="font-weight:800; font-size:13px;" dir="ltr">
+                ${escapeHtml(isoToFrenchDate(item.date))} — ${escapeHtml(item.time)}
+              </div>
+              <div class="muted">${item.count} عامل • حُفظ على الساعة ${escapeHtml(item.savedAt || "")}</div>
+            </div>
+            <div class="chips-row">
+              <button type="button" class="btn btn-sm" data-load-snap="${escapeHtml(item.id)}">فتح</button>
+              <button type="button" class="btn btn-sm btn-danger" data-del-snap="${escapeHtml(item.id)}">حذف</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      $("historyList").addEventListener("click", (e) => {
+        const loadId = e.target.getAttribute("data-load-snap");
+        const delId = e.target.getAttribute("data-del-snap");
+        if (loadId) {
+          const snap = state.history.find((h) => h.id === loadId);
+          if (!snap) return;
+          state.date = snap.date;
+          state.time = snap.time;
+          const idSet = new Set(snap.selectedIds || []);
+          const gMap = new Map((snap.groupsSnapshot || []).map((x) => [x.id, x.groupId]));
+          state.workers.forEach((w) => {
+            w.checked = idSet.has(w.id);
+            if (gMap.has(w.id) && state.groups.some((g) => g.id === gMap.get(w.id))) {
+              w.groupId = gMap.get(w.id);
+            }
+          });
+          saveState();
+          syncDateAndSettingsInputs();
+          renderAll();
+          switchTab("today");
+          showToast(`تم تحميل قائمة ${isoToFrenchDate(snap.date)}`);
+        } else if (delId) {
+          state.history = state.history.filter((h) => h.id !== delId);
+          saveState();
+          renderHistory();
+          showToast("تم حذف السجل");
+        }
+      });
+
+      // Print helper
+      function doPrint(viewMode) {
+        const selected = state.workers.filter((w) => w.checked).length;
+        if (selected === 0) {
+          showToast("اختر عاملاً واحداً على الأقل للطباعة");
+          return;
+        }
+        saveSnapshot(true);
+        const prevView = state.view;
+        const prevTab = activeTab;
+        if (viewMode) state.view = viewMode;
+        activeTab = "preview";
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        $("tabPreview").classList.add("active");
+        renderPages();
+        setTimeout(() => {
+          window.print();
+          state.view = prevView;
+          switchTab(prevTab);
+        }, 80);
+      }
+
+      // Bindings
+      $("btnHeaderPrint").addEventListener("click", () => doPrint("both"));
+      $("btnPrintCurrent").addEventListener("click", () => doPrint(state.view));
+      $("btnGoPreview").addEventListener("click", () => switchTab("preview"));
+
+      $("btnToday").addEventListener("click", () => {
+        state.date = formatTodayISO(0);
+        $("inpDate").value = state.date;
+        updateQuickChipsState();
+        saveState();
+      });
+      $("btnTomorrow").addEventListener("click", () => {
+        state.date = formatTodayISO(1);
+        $("inpDate").value = state.date;
+        updateQuickChipsState();
+        saveState();
+      });
+
+      document.querySelectorAll(".time-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          state.time = chip.dataset.time;
+          $("inpTime").value = state.time;
+          updateQuickChipsState();
+          saveState();
+        });
+      });
+
+      [
+        ["inpDate", "date"],
+        ["inpTime", "time"],
+        ["inpDept", "dept"],
+        ["inpBadge", "badge"],
+        ["inpCompany", "company"],
+        ["inpSigle", "sigle"],
+        ["inpListTitle", "listTitle"],
+        ["inpListSubtitle", "listSubtitle"],
+        ["inpCausePrefix", "causePrefix"]
+      ].forEach(([id, key]) => {
+        $(id).addEventListener("input", () => {
+          state[key] = $(id).value;
+          updateQuickChipsState();
+          saveState();
+        });
+      });
+
+      [
+        ["chkHeaderAll", "headerAll"],
+        ["chkCutLine", "cutLine"],
+        ["chkPadBlank", "padBlank"]
+      ].forEach(([id, key]) => {
+        $(id).addEventListener("change", () => {
+          state[key] = $(id).checked;
+          saveState();
+        });
+      });
+
+      $("btnSelectAll").addEventListener("click", () => {
+        state.workers.forEach((w) => { w.checked = true; });
+        saveState();
+        renderTodayGroups();
+        showToast("تم تحديد جميع العمال");
+      });
+
+      $("btnSelectNone").addEventListener("click", () => {
+        state.workers.forEach((w) => { w.checked = false; });
+        saveState();
+        renderTodayGroups();
+        showToast("تم إلغاء التحديد");
+      });
+
+      $("todaySearch").addEventListener("input", (e) => {
+        todayQuery = e.target.value;
+        renderTodayGroups();
+      });
+
+      $("manageSearch").addEventListener("input", (e) => {
+        manageQuery = e.target.value;
+        renderManageWorkers();
+      });
+
+      $("manageFilterGroup").addEventListener("change", (e) => {
+        manageGroupFilter = e.target.value;
+        renderManageWorkers();
+      });
+
+      document.querySelectorAll(".view-chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          state.view = c.dataset.view;
+          saveState();
+          renderPages();
+        });
+      });
+
+      $("btnZoomOut").addEventListener("click", () => {
+        const cur = manualZoom !== null ? manualZoom : Math.min(1, ($("previewViewport").clientWidth - 16) / 794);
+        manualZoom = Math.max(0.35, +(cur - 0.1).toFixed(2));
+        applyPreviewScale();
+      });
+      $("btnZoomIn").addEventListener("click", () => {
+        const cur = manualZoom !== null ? manualZoom : Math.min(1, ($("previewViewport").clientWidth - 16) / 794);
+        manualZoom = Math.min(1.25, +(cur + 0.1).toFixed(2));
+        applyPreviewScale();
+      });
+      $("btnZoomFit").addEventListener("click", () => {
+        manualZoom = null;
+        applyPreviewScale();
+      });
+
+      $("addGroupForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = $("newGroupLabel").value.trim();
+        if (!val) return;
+        state.groups.push({ id: uid("g"), label: val });
+        $("newGroupLabel").value = "";
+        saveState();
+        renderAll();
+        showToast("تمت إضافة المهمة");
+      });
+
+      $("addWorkerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nom = $("newNom").value.trim();
+        const prenom = $("newPrenom").value.trim();
+        if (!nom || !prenom) return;
+        state.workers.push({
+          id: uid("w"),
+          nom: nom.toUpperCase(),
+          prenom,
+          fonction: $("newFonction").value.trim(),
+          groupId: $("newGroupSelect").value || state.groups[0].id,
+          checked: true
+        });
+        $("newNom").value = "";
+        $("newPrenom").value = "";
+        $("newFonction").value = "";
+        saveState();
+        renderAll();
+        showToast(`تمت إضافة ${nom.toUpperCase()} ${prenom}`);
+      });
+
+      $("btnSaveSnapshot").addEventListener("click", () => saveSnapshot(false));
+
+      $("btnResetDefault").addEventListener("click", () => {
+        askConfirm("استرجاع القائمة الأصلية", "هل تريد إعادة القائمة الأصلية (20 عاملاً و 4 مهام)؟", () => {
+          const prevHistory = state.history || [];
+          state = getDefaultState();
+          state.history = prevHistory;
+          todayQuery = "";
+          manageQuery = "";
+          manageGroupFilter = "ALL";
+          $("todaySearch").value = "";
+          $("manageSearch").value = "";
+          syncDateAndSettingsInputs();
+          saveState();
+          renderAll();
+          showToast("تم استرجاع القائمة الأصلية");
+        });
+      });
+
+      // Export Excel CSV
+      $("btnExportCsv").addEventListener("click", () => {
+        const selected = state.workers.filter((w) => w.checked);
+        if (!selected.length) {
+          showToast("اختر العمال أولاً");
+          return;
+        }
+        const headers = ["Date", "Heure", "Nom", "Prenom", "Fonction", "Departement", "Tache_Cause"];
+        const rows = selected.map((w) => {
+          const g = getGroupById(w.groupId);
+          return [
+            isoToFrenchDate(state.date),
+            state.time,
+            w.nom,
+            w.prenom,
+            w.fonction || "",
+            state.dept,
+            `${state.causePrefix} ${g.label}`
+          ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";");
+        });
+        const csv = "\uFEFF" + [headers.join(";"), ...rows].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `EHEV_sortie_${state.date}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("تم تنزيل ملف Excel (CSV)");
+      });
+
+      // Download offline self-contained HTML with embedded data
+      $("btnDownloadHtml").addEventListener("click", () => {
+        const clone = document.documentElement.cloneNode(true);
+        const oldEmbed = clone.querySelector("#embeddedStateData");
+        if (oldEmbed) oldEmbed.remove();
+        const dataScript = document.createElement("script");
+        dataScript.id = "embeddedStateData";
+        dataScript.type = "application/json";
+        dataScript.textContent = JSON.stringify(state).replace(/</g, "\\u003c");
+        clone.querySelector("body").insertBefore(dataScript, clone.querySelector("#appScript"));
+
+        const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "EHEV_تطبيق_تراخيص_الخروج.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("تم حفظ نسخة كاملة تعمل بلا أنترنت");
+      });
+
+      function renderAll() {
+        renderGroupSelectors();
+        renderTodayGroups();
+        renderManageGroups();
+        renderManageWorkers();
+        renderHistory();
+        if (activeTab === "preview") renderPages();
+      }
+
+      syncDateAndSettingsInputs();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
