@@ -1,0 +1,41 @@
+{
+  "name": "ehev-sortie",
+  "version": "1.0.0",
+  "description": "EHEV daily exit authorization app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "dz.ehev.sortie",
+    "productName": "EHEV Sortie",
+    "files": [
+      "index.html",
+      "manifest.json",
+      "sw.js",
+      "icon.svg",
+      "main.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

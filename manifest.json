@@ -1,0 +1,21 @@
+{
+  "name": "EHEV - تراخيص الخروج اليومية",
+  "short_name": "EHEV Sortie",
+  "description": "تسيير وطباعة تراخيص الخروج والقسيمات الفردية",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f4",
+  "theme_color": "#15803d",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
