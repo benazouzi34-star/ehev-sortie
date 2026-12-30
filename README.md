@@ -23,6 +23,15 @@ npm install
 npm run build:win
 ```
 
+على Linux، يمكن بناء APK محلياً بأدوات Android SDK من مستودعات النظام:
+
+```bash
+sudo apt install android-sdk android-sdk-platform-23 android-sdk-build-tools libsmali-java
+bash scripts/build-android-local.sh
+```
+
+ينتج APK للتثبيت الجانبي موقّع بمفتاح debug محلي؛ لا تستخدم هذا التوقيع للنشر في Google Play.
+
 ## توقيع ذاتي للتجربة على ويندوز
 
 التوقيع الذاتي لا يساوي شهادة تجارية ويعتبره الويندوز موثوقاً فقط بعد تثبيت الشهادة العامة يدوياً.
