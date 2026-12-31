@@ -3,6 +3,7 @@
 .source "MainActivity.java"
 
 .field private webView:Landroid/webkit/WebView;
+.field private pendingWordContent:Ljava/lang/String;
 
 .method public constructor <init>()V
     .locals 0
@@ -38,6 +39,107 @@
     const-string v1, "file:///android_asset/index.html"
     invoke-virtual {v0, v1}, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
 
+    return-void
+.end method
+
+.method public saveWord(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 3
+    .param p1, "filename"    # Ljava/lang/String;
+    .param p2, "content"    # Ljava/lang/String;
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    iput-object p2, p0, Ldz/ehev/sortie/MainActivity;->pendingWordContent:Ljava/lang/String;
+
+    :save_word_start
+    new-instance v0, Landroid/content/Intent;
+    const-string v1, "android.intent.action.CREATE_DOCUMENT"
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const-string v1, "android.intent.category.OPENABLE"
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
+    const-string v1, "application/msword"
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
+    const-string v1, "android.intent.extra.TITLE"
+    invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    const/16 v1, 0x521
+    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->startActivityForResult(Landroid/content/Intent;I)V
+    :save_word_end
+    .catch Ljava/lang/Exception; {:save_word_start .. :save_word_end} :save_word_failed
+    return-void
+
+    :save_word_failed
+    move-exception v2
+    const/4 v1, 0x0
+    iput-object v1, p0, Ldz/ehev/sortie/MainActivity;->pendingWordContent:Ljava/lang/String;
+    const-string v0, "تعذر فتح اختيار مكان الحفظ"
+    const/4 v1, 0x1
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v0
+    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    return-void
+.end method
+
+.method protected onActivityResult(IILandroid/content/Intent;)V
+    .locals 6
+    .param p1, "requestCode"    # I
+    .param p2, "resultCode"    # I
+    .param p3, "data"    # Landroid/content/Intent;
+
+    invoke-super {p0, p1, p2, p3}, Landroid/app/Activity;->onActivityResult(IILandroid/content/Intent;)V
+
+    const/16 v0, 0x521
+    if-ne p1, v0, :save_result_done
+    const/4 v0, -0x1
+    if-ne p2, v0, :save_result_cancelled
+
+    :save_result_start
+    invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
+    move-result-object v0
+    if-eqz v0, :save_result_show_error
+
+    invoke-virtual {p0}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
+    move-result-object v1
+    invoke-virtual {v1, v0}, Landroid/content/ContentResolver;->openOutputStream(Landroid/net/Uri;)Ljava/io/OutputStream;
+    move-result-object v2
+    if-eqz v2, :save_result_show_error
+
+    iget-object v3, p0, Ldz/ehev/sortie/MainActivity;->pendingWordContent:Ljava/lang/String;
+    const-string v4, "UTF-8"
+    invoke-virtual {v3, v4}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
+    move-result-object v4
+    invoke-virtual {v2, v4}, Ljava/io/OutputStream;->write([B)V
+    invoke-virtual {v2}, Ljava/io/OutputStream;->close()V
+
+    const/4 v3, 0x0
+    iput-object v3, p0, Ldz/ehev/sortie/MainActivity;->pendingWordContent:Ljava/lang/String;
+    const-string v3, "تم حفظ ملف Word في المكان المحدد"
+    const/4 v4, 0x1
+    invoke-static {p0, v3, v4}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v3
+    invoke-virtual {v3}, Landroid/widget/Toast;->show()V
+    :save_result_end
+    .catch Ljava/lang/Exception; {:save_result_start .. :save_result_end} :save_result_failed
+    goto :save_result_done
+
+    :save_result_failed
+    move-exception v5
+    :save_result_show_error
+    const/4 v3, 0x0
+    iput-object v3, p0, Ldz/ehev/sortie/MainActivity;->pendingWordContent:Ljava/lang/String;
+    const-string v3, "فشل حفظ الملف، جرّب اختيار Downloads"
+    const/4 v4, 0x1
+    invoke-static {p0, v3, v4}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v3
+    invoke-virtual {v3}, Landroid/widget/Toast;->show()V
+    goto :save_result_done
+
+    :save_result_cancelled
+    const/4 v0, 0x0
+    iput-object v0, p0, Ldz/ehev/sortie/MainActivity;->pendingWordContent:Ljava/lang/String;
+
+    :save_result_done
     return-void
 .end method
 
