@@ -151,37 +151,67 @@
     return-void
 .end method
 
-.method public shareText(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 4
+.method public shareEmailTo(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 9
     .param p1, "subject"    # Ljava/lang/String;
-    .param p2, "content"    # Ljava/lang/String;
+    .param p2, "filename"    # Ljava/lang/String;
+    .param p3, "mimeType"    # Ljava/lang/String;
+    .param p4, "content"    # Ljava/lang/String;
+    .param p5, "recipient"    # Ljava/lang/String;
     .annotation runtime Landroid/webkit/JavascriptInterface;
     .end annotation
 
-    :try_start_text
-    new-instance v0, Landroid/content/Intent;
-    const-string v1, "android.intent.action.SEND"
-    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
-
-    const-string v1, "text/plain"
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
-
-    const-string v1, "android.intent.extra.SUBJECT"
-    invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-    const-string v1, "android.intent.extra.TEXT"
-    invoke-virtual {v0, v1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
-
-    const-string v1, "مشاركة القائمة"
-    invoke-static {v0, v1}, Landroid/content/Intent;->createChooser(Landroid/content/Intent;Ljava/lang/CharSequence;)Landroid/content/Intent;
+    :email_start
+    invoke-virtual {p0}, Landroid/app/Activity;->getCacheDir()Ljava/io/File;
     move-result-object v0
-    invoke-virtual {p0, v0}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
-    :try_end_text
-    .catch Ljava/lang/Exception; {:try_start_text .. :try_end_text} :text_failed
+    new-instance v1, Ljava/io/File;
+    invoke-direct {v1, v0, p2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    new-instance v2, Ljava/io/FileOutputStream;
+    invoke-direct {v2, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+    const-string v3, "UTF-8"
+    invoke-virtual {p4, v3}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
+    move-result-object v3
+    invoke-virtual {v2, v3}, Ljava/io/FileOutputStream;->write([B)V
+    invoke-virtual {v2}, Ljava/io/FileOutputStream;->close()V
+
+    const-string v4, "content://dz.ehev.sortie.files/"
+    invoke-static {p2}, Landroid/net/Uri;->encode(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v5
+    invoke-static {v4, v5}, Ljava/lang/String;->concat(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v4
+    invoke-static {v4}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object v5
+
+    new-instance v6, Landroid/content/Intent;
+    const-string v7, "android.intent.action.SEND"
+    invoke-direct {v6, v7}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v6, p3}, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
+
+    const-string v7, "android.intent.extra.SUBJECT"
+    invoke-virtual {v6, v7, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    const-string v7, "android.intent.extra.STREAM"
+    invoke-virtual {v6, v7, v5}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Landroid/os/Parcelable;)Landroid/content/Intent;
+    const/4 v7, 0x1
+    invoke-virtual {v6, v7}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    const/4 v7, 0x1
+    new-array v7, v7, [Ljava/lang/String;
+    const/4 v8, 0x0
+    aput-object p5, v7, v8
+    const-string v8, "android.intent.extra.EMAIL"
+    invoke-virtual {v6, v8, v7}, Landroid/content/Intent;->putExtra(Ljava/lang/String;[Ljava/lang/String;)Landroid/content/Intent;
+
+    const-string v7, "com.google.android.gm"
+    invoke-virtual {v6, v7}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+    invoke-virtual {p0, v6}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    :email_end
+    .catch Ljava/lang/Exception; {:email_start .. :email_end} :email_failed
     return-void
 
-    :text_failed
-    move-exception v2
-    const-string v0, "تعذر فتح قائمة المشاركة"
+    :email_failed
+    move-exception v8
+    const-string v0, "تأكد من تثبيت Gmail ثم أعد المحاولة"
     const/4 v1, 0x1
     invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
     move-result-object v0
