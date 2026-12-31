@@ -114,11 +114,14 @@
 
     const-string v8, "com.google.android.gm"
     invoke-virtual {v6, v8}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
-    invoke-virtual {p0, v6}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end
-    .catch Landroid/content/ActivityNotFoundException; {:try_start .. :try_end} :fallback
     .catch Ljava/lang/Exception; {:try_start .. :try_end} :failed
+
+    :gmail_try_start
+    invoke-virtual {p0, v6}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+    :gmail_try_end
     return-void
+    .catch Landroid/content/ActivityNotFoundException; {:gmail_try_start .. :gmail_try_end} :fallback
 
     :fallback
     new-instance v6, Landroid/content/Intent;
