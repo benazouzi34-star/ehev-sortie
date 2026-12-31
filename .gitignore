@@ -4,3 +4,4 @@ android/
 *.pfx
 *.p12
 *.cer
+.android/

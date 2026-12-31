@@ -7,6 +7,8 @@ PLATFORM_DIR="$SDK_DIR/platforms/android-23"
 BUILD_TOOLS_DIR="$SDK_DIR/build-tools/debian"
 WORK_DIR="$(mktemp -d)"
 OUTPUT_APK="$ROOT_DIR/dist/EHEV-Sortie-Android.apk"
+KEYSTORE_DIR="$ROOT_DIR/.android"
+KEYSTORE_PATH="$KEYSTORE_DIR/debug.keystore"
 export PATH="$BUILD_TOOLS_DIR:$PATH"
 
 cleanup() {
@@ -45,18 +47,22 @@ zip -q -u app-unsigned.apk classes.dex
 
 zipalign -f 4 app-unsigned.apk app-aligned.apk
 
-keytool -genkeypair \
-  -keystore "$WORK_DIR/debug.keystore" \
-  -storepass android \
-  -keypass android \
-  -alias androiddebugkey \
-  -dname "CN=Android Debug,O=Android,C=US" \
-  -keyalg RSA \
-  -keysize 2048 \
-  -validity 10000 >/dev/null 2>&1
+if [[ ! -f "$KEYSTORE_PATH" ]]; then
+  mkdir -p "$KEYSTORE_DIR"
+  keytool -genkeypair \
+    -keystore "$KEYSTORE_PATH" \
+    -storepass android \
+    -keypass android \
+    -alias androiddebugkey \
+    -dname "CN=EHEV Sortie Local Debug,O=EHEV,C=US" \
+    -keyalg RSA \
+    -keysize 2048 \
+    -validity 10000 >/dev/null 2>&1
+  chmod 600 "$KEYSTORE_PATH"
+fi
 
 apksigner sign \
-  --ks "$WORK_DIR/debug.keystore" \
+  --ks "$KEYSTORE_PATH" \
   --ks-key-alias androiddebugkey \
   --ks-pass pass:android \
   --key-pass pass:android \

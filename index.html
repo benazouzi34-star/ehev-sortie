@@ -136,7 +136,7 @@
       background: var(--card, #ffffff);
       border-top: 1px solid var(--border, #e2e8e4);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)) 6px;
       gap: 4px;
     }
@@ -1185,6 +1185,10 @@
       <span class="ico">🗂️</span>
       <span>السجل</span>
     </button>
+    <button type="button" class="bnav-btn" id="btnBottomShare">
+      <span class="ico">📤</span>
+      <span>Partagé</span>
+    </button>
   </nav>
 
   <!-- Edit Worker Modal -->
@@ -1430,7 +1434,7 @@
         window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
       }
 
-      document.querySelectorAll(".nav-btn, .bnav-btn").forEach((btn) => {
+      document.querySelectorAll(".nav-btn[data-tab], .bnav-btn[data-tab]").forEach((btn) => {
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
 
@@ -2284,6 +2288,10 @@
         }
         const file = new File([csv], `EHEV_sortie_${state.date}.csv`, {
           type: "text/csv;charset=utf-8"
+        });
+
+        $("btnBottomShare").addEventListener("click", () => {
+          $("btnShareCsv").click();
         });
         if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
           try {

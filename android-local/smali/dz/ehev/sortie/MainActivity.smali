@@ -112,12 +112,13 @@
     const/4 v7, 0x1
     invoke-virtual {v6, v7}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    const-string v8, "com.google.android.gm"
-    invoke-virtual {v6, v8}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
     :try_end
     .catch Ljava/lang/Exception; {:try_start .. :try_end} :failed
 
     :gmail_try_start
+    const-string v7, "مشاركة الملف"
+    invoke-static {v6, v7}, Landroid/content/Intent;->createChooser(Landroid/content/Intent;Ljava/lang/CharSequence;)Landroid/content/Intent;
+    move-result-object v6
     invoke-virtual {p0, v6}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :gmail_try_end
     return-void
