@@ -2259,6 +2259,26 @@
         return "\uFEFF" + [headers.join(";"), ...rows].join("\n");
       }
 
+      function buildSelectedShareText() {
+        const selected = state.workers.filter((w) => w.checked);
+        if (!selected.length) {
+          showToast("اختر العمال أولاً");
+          return null;
+        }
+        const lines = [
+          `قائمة الخروج - ${isoToFrenchDate(state.date)}`,
+          `الساعة: ${state.time}`,
+          `القسم: ${state.dept}`,
+          ""
+        ];
+        selected.forEach((worker, index) => {
+          const group = getGroupById(worker.groupId);
+          const role = worker.fonction ? ` — ${worker.fonction}` : "";
+          lines.push(`${index + 1}. ${worker.nom} ${worker.prenom}${role} (${group.label})`);
+        });
+        return lines.join("\n");
+      }
+
       $("btnExportCsv").addEventListener("click", () => {
         const csv = buildSelectedCsv();
         if (!csv) return;
@@ -2291,6 +2311,19 @@
         });
 
         $("btnBottomShare").addEventListener("click", () => {
+          const text = buildSelectedShareText();
+          if (!text) return;
+          const subject = `قائمة الخروج ${isoToFrenchDate(state.date)}`;
+          if (window.EHEV && typeof window.EHEV.shareText === "function") {
+            window.EHEV.shareText(subject, text);
+            return;
+          }
+          if (navigator.share) {
+            navigator.share({ title: subject, text }).catch((error) => {
+              if (error.name !== "AbortError") showToast("تعذرت مشاركة القائمة");
+            });
+            return;
+          }
           $("btnShareCsv").click();
         });
         if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
