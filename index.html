@@ -1144,6 +1144,9 @@
           <div class="chips-row">
             <button type="button" id="btnDownloadHtml" class="btn btn-primary">📥 حفظ التطبيق مع بياناتي (.html)</button>
             <button type="button" id="btnExportCsv" class="btn">📊 تصدير اختيار اليوم لـ Excel (CSV)</button>
+            <button type="button" id="btnShareCsv" class="btn">📤 مشاركة اختيار اليوم</button>
+            <button type="button" id="btnShareBackup" class="btn">📤 مشاركة النسخة الاحتياطية</button>
+            <button type="button" id="btnSharePdf" class="btn btn-primary">📤 طباعة/مشاركة PDF</button>
             <button type="button" id="btnResetDefault" class="btn btn-danger">استرجاع القائمة الأصلية (20)</button>
           </div>
         </div>
@@ -2230,11 +2233,11 @@
       });
 
       // Export Excel CSV
-      $("btnExportCsv").addEventListener("click", () => {
+      function buildSelectedCsv() {
         const selected = state.workers.filter((w) => w.checked);
         if (!selected.length) {
           showToast("اختر العمال أولاً");
-          return;
+          return null;
         }
         const headers = ["Date", "Heure", "Nom", "Prenom", "Fonction", "Departement", "Tache_Cause"];
         const rows = selected.map((w) => {
@@ -2249,7 +2252,12 @@
             `${state.causePrefix} ${g.label}`
           ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";");
         });
-        const csv = "\uFEFF" + [headers.join(";"), ...rows].join("\n");
+        return "\uFEFF" + [headers.join(";"), ...rows].join("\n");
+      }
+
+      $("btnExportCsv").addEventListener("click", () => {
+        const csv = buildSelectedCsv();
+        if (!csv) return;
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -2262,8 +2270,39 @@
         showToast("تم تنزيل ملف Excel (CSV)");
       });
 
-      // Download offline self-contained HTML with embedded data
-      $("btnDownloadHtml").addEventListener("click", () => {
+      $("btnShareCsv").addEventListener("click", async () => {
+        const csv = buildSelectedCsv();
+        if (!csv) return;
+        const file = new File([csv], `EHEV_sortie_${state.date}.csv`, {
+          type: "text/csv;charset=utf-8"
+        });
+        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+          try {
+            await navigator.share({
+              title: `EHEV sortie ${isoToFrenchDate(state.date)}`,
+              text: `قائمة الخروج ليوم ${isoToFrenchDate(state.date)}`,
+              files: [file]
+            });
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") return;
+          }
+        }
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `EHEV sortie ${isoToFrenchDate(state.date)}`,
+              text: csv
+            });
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") return;
+          }
+        }
+        $("btnExportCsv").click();
+      });
+
+      function buildBackupHtml() {
         const clone = document.documentElement.cloneNode(true);
         const oldEmbed = clone.querySelector("#embeddedStateData");
         if (oldEmbed) oldEmbed.remove();
@@ -2272,8 +2311,53 @@
         dataScript.type = "application/json";
         dataScript.textContent = JSON.stringify(state).replace(/</g, "\\u003c");
         clone.querySelector("body").insertBefore(dataScript, clone.querySelector("#appScript"));
+        return "<!DOCTYPE html>\n" + clone.outerHTML;
+      }
 
-        const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+      $("btnShareBackup").addEventListener("click", async () => {
+        const htmlContent = buildBackupHtml();
+        const file = new File([htmlContent], "EHEV_تطبيق_تراخيص_الخروج.html", {
+          type: "text/html"
+        });
+        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+          try {
+            await navigator.share({
+              title: "نسخة احتياطية لتطبيق EHEV",
+              text: "نسخة كاملة من العمال والمهام والسجل",
+              files: [file]
+            });
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") return;
+          }
+        }
+        $("btnDownloadHtml").click();
+      });
+
+      $("btnSharePdf").addEventListener("click", () => {
+        if (!state.workers.some((w) => w.checked)) {
+          showToast("اختر العمال أولاً");
+          return;
+        }
+        state.view = "both";
+        activeTab = "preview";
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        $("tabPreview").classList.add("active");
+        document.querySelectorAll(".nav-btn").forEach((b) =>
+          b.classList.toggle("active", b.dataset.tab === "preview")
+        );
+        document.querySelectorAll(".bnav-btn").forEach((b) =>
+          b.classList.toggle("active", b.dataset.tab === "preview")
+        );
+        renderPages();
+        setTimeout(() => {
+          window.print();
+        }, 100);
+      });
+
+      // Download offline self-contained HTML with embedded data
+      $("btnDownloadHtml").addEventListener("click", () => {
+        const htmlContent = buildBackupHtml();
         const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
